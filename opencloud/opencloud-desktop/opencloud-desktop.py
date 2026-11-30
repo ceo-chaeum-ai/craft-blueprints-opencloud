@@ -225,6 +225,38 @@ class Package(CMakePackageBase):
             manifest.write_text(text.replace(old, '<Resource Language="ko-kr" />\n    ' + old), encoding="utf-8")
         return True
 
+    def _appxResourcesPri(self):
+        # Modified by ChaeumAI Inc. on 2026-11-30: the theme patcher writes unplated target-size variants of the
+        # 44x44 logo, but Windows only picks them through resources.pri, which Craft does not create.
+        # Index just the logos (a copy of Assets) so the package's binaries stay out of the index.
+        import shutil
+
+        makepri = CraftCore.cache.findApplication("makepri")
+        if not makepri:
+            makeappx = CraftCore.cache.findApplication("makeappx")
+            if makeappx and (Path(makeappx).parent / "makepri.exe").exists():
+                makepri = Path(makeappx).parent / "makepri.exe"
+        if not makepri:
+            CraftCore.log.error("makepri not found")
+            return False
+        work = Path(self.workDir()) / "chaeum-pri"
+        if work.exists():
+            shutil.rmtree(work)
+        assets = work / "project/Assets"
+        assets.mkdir(parents=True)
+        for icon in (Path(self.archiveDir()) / "OpenCloudAssets").glob("*-opencloud-icon-ms*.png"):
+            shutil.copy2(icon, assets / icon.name)
+        config = work / "priconfig.xml"
+        if not utils.system([makepri, "createconfig", "/cf", config, "/dq", "ko-KR", "/pv", "10.0.0", "/o"]):
+            return False
+        # one resources.pri, no per-scale split files (this is a single package, not a bundle)
+        text = config.read_text(encoding="utf-8")
+        config.write_text(re.sub(r"<packaging>.*?</packaging>", "", text, flags=re.S), encoding="utf-8")
+        out = Path(self.archiveDir()) / "resources.pri"
+        return utils.system(
+            [makepri, "new", "/pr", work / "project", "/cf", config, "/in", self.defines["appx_identity_name"], "/of", out, "/o"]
+        )
+
     def createPackage(self):
         if isinstance(self, NullsoftInstallerPackager):
             self.scriptname = self._unicodeNsisScript()
@@ -336,4 +368,6 @@ class Package(CMakePackageBase):
             for f in notices.iterdir():
                 if f.is_file() and not utils.copyFile(f, licenses / f.name, linkOnly=False):
                     return False
+        if isinstance(self, AppxPackager) and not self._appxResourcesPri():
+            return False
         return super().preArchive()
