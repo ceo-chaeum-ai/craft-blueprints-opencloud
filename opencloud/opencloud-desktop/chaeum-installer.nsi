@@ -109,8 +109,8 @@ FunctionEnd
 !define MUI_ABORTWARNING
 !define MUI_ABORTWARNING_TEXT "설치를 그만두시겠습니까?"
 
-!define MUI_WELCOMEPAGE_TITLE "채움드라이브 설치"
-!define MUI_WELCOMEPAGE_TEXT "채움드라이브를 이 PC에 설치합니다.$\r$\n$\r$\n설치를 마치면 계정으로 로그인해 클라우드 파일을 PC 폴더처럼 쓸 수 있습니다.$\r$\n$\r$\n채움드라이브가 열려 있으면 설치 중에 닫힙니다."
+!define MUI_WELCOMEPAGE_TITLE "한채움드라이브 설치"
+!define MUI_WELCOMEPAGE_TEXT "한채움드라이브를 이 PC에 설치합니다.$\r$\n$\r$\n설치를 마치면 계정으로 로그인해 클라우드 파일을 PC 폴더처럼 쓸 수 있습니다.$\r$\n$\r$\n한채움드라이브가 열려 있으면 설치 중에 닫힙니다."
 
 !insertmacro MUI_PAGE_WELCOME
 
@@ -122,12 +122,12 @@ FunctionEnd
 @{readme}
 ;!insertmacro MUI_FINISHPAGE_SHOWREADME
 
-!define MULTIUSER_INSTALLMODEPAGE_TEXT_TOP "채움드라이브를 누가 쓸지 고르세요."
+!define MULTIUSER_INSTALLMODEPAGE_TEXT_TOP "한채움드라이브를 누가 쓸지 고르세요."
 !define MULTIUSER_INSTALLMODEPAGE_TEXT_ALLUSERS "이 PC의 모든 사용자 (관리자 권한 필요)"
 !define MULTIUSER_INSTALLMODEPAGE_TEXT_CURRENTUSER "나만 쓰기"
 !insertmacro MULTIUSER_PAGE_INSTALLMODE
 !define MUI_PAGE_HEADER_TEXT "설치 위치"
-!define MUI_PAGE_HEADER_SUBTEXT "채움드라이브를 설치할 폴더입니다."
+!define MUI_PAGE_HEADER_SUBTEXT "한채움드라이브를 설치할 폴더입니다."
 !define MUI_DIRECTORYPAGE_TEXT_TOP "보통은 그대로 두고 「다음」을 누르면 됩니다. 다른 곳에 설치하려면 「찾아보기」를 누르세요."
 !insertmacro MUI_PAGE_DIRECTORY
 !define MUI_PAGE_CUSTOMFUNCTION_PRE ChaeumSkipStartMenu
@@ -141,26 +141,26 @@ FunctionEnd
 !define MUI_PAGE_HEADER_TEXT "설치 중"
 !define MUI_PAGE_HEADER_SUBTEXT "잠시 기다리세요."
 !insertmacro MUI_PAGE_INSTFILES
-!define MUI_PAGE_HEADER_TEXT "채움드라이브 제거"
-!define MUI_PAGE_HEADER_SUBTEXT "PC에서 채움드라이브를 지웁니다."
+!define MUI_PAGE_HEADER_TEXT "한채움드라이브 제거"
+!define MUI_PAGE_HEADER_SUBTEXT "PC에서 한채움드라이브를 지웁니다."
 !insertmacro MUI_UNPAGE_CONFIRM
 !define MUI_PAGE_HEADER_TEXT "제거 중"
 !define MUI_PAGE_HEADER_SUBTEXT "잠시 기다리세요."
 !define MUI_INSTFILESPAGE_FINISHHEADER_TEXT "제거를 마쳤습니다"
 !define MUI_INSTFILESPAGE_FINISHHEADER_SUBTEXT "PC 폴더의 파일은 그대로 있습니다."
 !define MUI_INSTFILESPAGE_ABORTHEADER_TEXT "제거를 멈췄습니다"
-!define MUI_INSTFILESPAGE_ABORTHEADER_SUBTEXT "채움드라이브 일부가 남아 있을 수 있습니다."
+!define MUI_INSTFILESPAGE_ABORTHEADER_SUBTEXT "한채움드라이브 일부가 남아 있을 수 있습니다."
 !insertmacro MUI_UNPAGE_INSTFILES
 !define MUI_FINISHPAGE_TITLE "설치를 마쳤습니다"
-!define MUI_FINISHPAGE_TEXT "채움드라이브를 열어 계정을 연결하면 파일 동기화가 시작됩니다."
+!define MUI_FINISHPAGE_TEXT "한채움드라이브를 열어 계정을 연결하면 파일 동기화가 시작됩니다."
 !define MUI_FINISHPAGE_RUN
-!define MUI_FINISHPAGE_RUN_TEXT "채움드라이브 열기"
+!define MUI_FINISHPAGE_RUN_TEXT "한채움드라이브 열기"
 !define MUI_FINISHPAGE_RUN_FUNCTION ChaeumRunApp
 !insertmacro MUI_PAGE_FINISH
 
 !insertmacro MUI_LANGUAGE "Korean"
 LangString MULTIUSER_TEXT_INSTALLMODE_TITLE ${LANG_KOREAN} "사용자 선택"
-LangString MULTIUSER_TEXT_INSTALLMODE_SUBTITLE ${LANG_KOREAN} "채움드라이브를 설치할 사용자를 고릅니다."
+LangString MULTIUSER_TEXT_INSTALLMODE_SUBTITLE ${LANG_KOREAN} "한채움드라이브를 설치할 사용자를 고릅니다."
 ; the language file asks for Gulim, use the current Windows UI font instead
 SetFont "맑은 고딕" 9
 

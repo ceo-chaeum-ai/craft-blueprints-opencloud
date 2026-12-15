@@ -25,8 +25,8 @@ class subinfo(info.infoclass):
         self.svnTargets["main"] = "https://github.com/ceo-chaeum-ai/desktop.git|chaeum"
         self.defaultTarget = "main"
 
-        self.description = "채움드라이브"
-        self.displayName = "채움드라이브"
+        self.description = "한채움드라이브"
+        self.displayName = "한채움드라이브"
         self.webpage = "https://github.com/ceo-chaeum-ai/desktop"
 
     def setDependencies(self):
